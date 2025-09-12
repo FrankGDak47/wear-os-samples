@@ -21,14 +21,14 @@ plugins {
 }
 
 android {
-    compileSdk = 35
+    compileSdk = 29
 
     namespace = "com.example.wear.tiles"
 
     defaultConfig {
         applicationId = "com.example.wear.tiles"
         minSdk = 30
-        targetSdk = 35
+        targetSdk = 29
         versionCode = 1
         versionName = "1.0"
     }
@@ -56,6 +56,9 @@ android {
         compose = true
     }
 
+    testOptions {
+        unitTests.isIncludeAndroidResources = true
+    }
 }
 
 dependencies {
@@ -84,4 +87,9 @@ dependencies {
     // androidx.wear.tiles:tiles-tooling-preview dependency available to release builds, not
     // just debug builds.
     implementation(libs.androidx.wear.tiles.tooling.preview)
+
+    testImplementation(libs.junit)
+    testImplementation(libs.truth)
+    testImplementation(libs.robolectric)
+    testImplementation(libs.androidx.test.core)
 }
